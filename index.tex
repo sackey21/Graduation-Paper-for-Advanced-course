@@ -1,0 +1,120 @@
+\documentclass{advanced-report}
+
+\setcounter{tocdepth}{4}
+\usepackage{bm}
+
+%\usepackage{array}
+\usepackage{multirow}
+%\usepackage{amsthm}
+%\usepackage[nosumlimits]{amsmath}
+%\usepackage{mathrsfs}
+%\usepackage{amssymb}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{setspace}
+%\usepackage{listings,jlisting}
+
+%↓異体字の表示に使用()
+\usepackage{ajmacros}
+
+\usepackage[setpagesize=false,dvipdfmx,bookmarks=true,bookmarksnumbered=true,bookmarkstype=toc,pdfborder={0 0 0}]{hyperref}
+%\usepackage{pxjahyper}
+
+\usepackage{comment}
+
+\usepackage{amsmath}
+%\usepackage{subfigure}
+
+\usepackage{algorithmic}
+\usepackage{algorithm}
+
+\usepackage{color}
+%\textsc{\def\sntn{\color{blue}}}
+\usepackage{siunitx}
+\usepackage{cite}
+
+
+
+%\usepackage{caption}
+%\captionsetup[figure]{font=Large,labelfont=Large}
+
+\usepackage[hang,small,bf]{caption}
+\usepackage[subrefformat=parens]{subcaption}
+\captionsetup{compatibility=false}
+
+
+
+%\algtext*{END}
+\ifnum 42146=\euc"A4A2 \AtBeginDvi{\special{pdf:tounicode EUC-UCS2}}\else
+\AtBeginDvi{\special{pdf:tounicode 90ms-RKSJ-UCS2}}\fi
+%\bibliographystyle{plainurl}% the recommended bibstyle
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Definition and theorem names
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\providecommand{\definition}{\bf{Definition}}
+%\providecommand{\theorem}{\bf{Theorem}}
+%\renewcommand{\proof}{\bfseries Proof.}
+%\providecommand\lemma{\bf{Lemma}}
+%\providecommand{\remark}{\bf{Remark}}
+%\theoremstyle{definition}
+%\newtheorem{remark}{\bf{Remark}}
+%\newtheorem{defn}{\protect\definition}
+%\theoremstyle{plain}
+%\newtheorem{thm}{\protect\theorem}
+%\newtheorem{theorem}{\bf{Theorem}}
+%\newtheorem{lemma}{\bf{Lemma}}
+
+
+
+%\renewcommand{\figurename}{Fig }
+%\renewcommand{\tablename}{Table }
+%数式幅
+\renewcommand{\arraystretch}{1.5}
+
+\newcommand{\ctext}[1]{\raise0.2ex\hbox{\textcircled{\scriptsize{#1}}}}
+
+
+\begin{document}
+
+\pagenumbering{Roman}
+
+%% YearTitle/Name Declaration
+\date{XX}
+\title{RTLデータパスの中心性指標に基づく \\ n次反復型BISTに関する研究}
+\etitle{N-Iterative BIST for RTL Datapaths\\ Based on Centrality Measures}
+\author{杉山 咲}
+\eauthor{Sugiyama Saki}
+\teacher{山口 賢一, 岩田 大志}
+\abstract{\input{body/abstract}}
+\keywords {
+Register transfer level, Centrality measures, Testability improvement and Built-in self-test
+}
+
+%% Title and abstract pages
+\begin{titlepage}
+\maketitle
+\include{body/working_list}
+\tableofcontents
+\listoffigures
+\listoftables
+\cleardoublepage
+\end{titlepage}
+
+\cleardoublepage
+\pagenumbering{arabic}
+
+%% The contents of the report
+\include{body/content}
+\include{body/acknowledgments}
+\include{body/bibliography}
+%\include{body/furoku}
+
+
+%% bibliography (using bibtex)
+%\bibliographystyle{plainurl}
+%\bibliography{ref}
+
+
+
+\end{document}

@@ -1,0 +1,19 @@
+# Fdb version 4
+["xdvipdfmx"] 0 "out/index.xdv" "out/index.pdf" "out/index" 0 -1
+  "out/index.xdv" 0 -1 0 "xelatex"
+  (generated)
+  "out/index.pdf"
+  (rewritten before read)
+["xelatex"] 1766760299.50377 "/Users/sugiyamasaki/Documents/soturon/index.tex" "out/index.xdv" "index" 1766760300.12318 2
+  "/Users/sugiyamasaki/Documents/soturon/index.tex" 1763357810.82194 2808 0dbbca3123830570865f9022f8f096a8 ""
+  "/usr/local/texlive/2024/texmf-dist/web2c/texmf.cnf" 1708706663 41649 5d6ae549fbbcb850a863f69aa41f3d10 ""
+  "/usr/local/texlive/2024/texmf-var/web2c/xetex/xelatex.fmt" 1736864091 10850168 53152cb03ec0e7dcd9def512aa4ed113 ""
+  "/usr/local/texlive/2024/texmf.cnf" 1710266656 577 e590dabc9e28c5b61546e15f63eebcdf ""
+  "advanced-report.cls" 1763357224.13169 5657 7cccba9b6c246b9966fc0a365c2df4fc ""
+  "index.tex" 1763357810.82194 2808 0dbbca3123830570865f9022f8f096a8 ""
+  "out/index.aux" 1766760299.50122 32 3985256e7290058c681f74d7a3565a19 "xelatex"
+  (generated)
+  "out/index.aux"
+  "out/index.log"
+  "out/index.xdv"
+  (rewritten before read)

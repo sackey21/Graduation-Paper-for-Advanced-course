@@ -1,0 +1,132 @@
+\documentclass{adv_yokou}
+\usepackage{ajmacros}
+\jtitle{自己テスト可能なスキャンC素子のレイアウトレベル設計}
+\etitle{An Implementation of Self-Testable Layout-Level Scan C-element}
+\jauthor{山\UTF{FA11} 心}
+\eauthor{Kokoro Yamasaki, Ken'ichi Yamaguchi, and Hiroshi Iwata}
+\jboss{山口 賢一, 岩田 大志}
+\keywords {ansynchronous circuit, scan C-element, layout-level design}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{multirow}
+%\usepackage{amsmath}
+\usepackage[subrefformat=parens]{subcaption}
+
+\usepackage{bm}
+\newcommand{\figcaption}[1]{\def\@captype{figure}\caption{#1}}
+\newcommand{\tblcaption}[1]{\def\@captype{table}\caption{#1}}
+\captionsetup{compatibility=false}
+
+\renewcommand{\baselinestretch}{0.99}
+
+\begin{document}
+\maketitle
+
+\section{はじめに}
+VLSI の製造テストは，出荷前に不良品を特定するプロセスであるため，チップの信頼性を向上させる最も重要な工程である．
+回路に故障があった場合，外部に誤った値が出力され，期待通りの動作を阻害する可能性がある．
+同期式回路において，フルスキャン設計は順序素子(D-FF)を含む回路のテスト容易化設計法としてデファクトスタンダードとなっている．
+フルスキャン設計では，回路内の順序要素を対応するスキャン要素に置き換え，各スキャン要素をスキャンパスと呼ばれる1本または複数の信号線で接続する．
+一方，非同期式回路において，デファクトスタンダードとなっているテスト手法が存在しておらず，非同期式回路の普及にはテスト手法の開発が急務である．
+
+非同期式回路設計の高品質なテストを実現するため，非同期式回路に向けたスキャン設計手法が提案されている\cite{ishizaka2019}．
+しかし，提案されているスキャンC素子はトランジスタレベルまでの提案であり，レイアウト設計は提案されておらず，実チップのスキャンC素子に対する解析を行っている研究はない．
+現状LSI設計者が非同期式回路のフルスキャン設計を行う際，スキャンC素子をライブラリとして用いることができない．
+そのため，LSI設計者が非同期式回路のスキャン設計を採用するためには，フルカスタム設計された回路であるスキャンC素子のレイアウト設計が必要である．
+本稿ではレイアウトレベルのスキャンC素子を提案し，同プロセスモデルを用いたフルスキャン設計に対して即座に導入可能なライブラリデータを作成する．
+また，レイアウトレベル回路からLSIチップを製造し実環境で動作を検証することで，提案するスキャンC素子の実用性を示す．
+
+\section{レイアウトレベルスキャンC素子の提案}
+本稿で提案するレイアウトレベルのスキャンC素子は，C素子とスキャン制御論理をそれぞれ試用としてRohm社から提供された0.18\textmu$m$プロセスモデルを用いて設計を行う．
+%設計手順は以下に示す．
+レイアウトレベルのスキャンC素子を提案するにあたり，設計手順は，試用モデルを用いたトランジスタレベルのスキャンC素子の過度解析，レイアウトレベル回路の配置配線，レイアウト検証の順で行う．
+%\begin{itemize}
+%  \item[手順１]試用モデルを用いたトランジスタレベルの設計
+%  \item[手順２]設計したトランジスタレベル回路の過度解析
+%  \item[手順３]レイアウトレベル回路の配置配線
+%  \item[手順４]設計したレイアウトレベル回路のレイアウト検証
+%\end{itemize}
+
+C素子は非同期式順序回路で最もよく使われる順序素子の1つである\cite{A.J.Martin}．
+C素子は2つ入力端子から信号を得て，内部状態を更新し，2入力と内部状態の3つの値から多数決の結果を出力する．
+C素子は，C素子の状態を保持する機構であるループ部と，C素子への入力が等価になった場合にC素子の状態を更新するセット・リセット部から成り立つ．
+試用モデルに合わせ調整を行い設計したC素子のレイアウトを図\ref{fig:C素子レイアウト}に示す．
+
+スキャンC素子は，フルスキャン設計を満たしうるスキャン素子の動作を実現するため，非同期式順序素子であるC素子にスキャン制御論理を付与したものである．
+文献\cite{ishizaka2019}で提案されているスキャン制御論理では，3bitの制御入力に従い，通常動作とスキャン動作を切り替える．
+通常動作は，組合せ回路から順序回路への入力をそのまま順序素子に促す機能である．
+スキャン機能は，形成されているスキャンパスの値を取り込み，取り込んだ値を順序素子に促す機能である．
+図\ref{fig:スキャン制御部レイアウト}にスキャン制御論理のレイアウトレベル設計を示す．
+
+\setlength\textfloatsep{0pt}
+ \begin{figure}[tb] 
+    \begin{center} 
+      \includegraphics[scale=0.20]{../fig/C_FORTIP.pdf}
+      \caption{C素子レイアウト}
+      \label{fig:C素子レイアウト} 
+    \end{center}
+  \end{figure}
+  \setlength\floatsep{0pt}
+  \begin{figure}[tb] 
+    \begin{center} 
+      \includegraphics[scale=0.20]{../fig/ScanC_FORTIP.pdf}
+      \caption{スキャン制御部レイアウト}
+      \label{fig:スキャン制御部レイアウト} 
+    \end{center}
+  \end{figure}
+\setlength\textfloatsep{0pt}
+  
+また，表\ref{tab:スキャンC素子の面積}に，提案するレイアウトレベルのスキャンC素子における各フロアの面積と過度解析シミュレーションから得られた速度を示す．
+C素子の面積は合計128.78\textmu$m^{2}$，スキャン制御論理の面積は合計650.24\textmu$m^{2}$となり，その合計面積は779.02\textmu$m^{2}$となった．
+過度解析シミュレーションを用いた速度評価は，スキャンC素子の通常動作を行う場合の最大遅延速度を用いている．
+\setlength\textfloatsep{0pt}
+\vspace{-1zh}
+  \begingroup
+    \renewcommand{\arraystretch}{1}
+    \begin{table}[htbp] 
+      \centering
+      \caption{スキャンC素子の面積・遅延速度}
+      \label{tab:スキャンC素子の面積}
+      \begin{tabular}{|c|c|r|r|}\hline
+          element                         & floar       & area(\textmu$m^{2}$)  & delay(ns)      \\ \hline\hline
+          \multirow{2}{*}{C-element}      & Loop        & 54.56                 & \multirow{2}{*}{0.138}    \\ 
+                                          & Set\&Reset  & 66.82                 &                           \\ \hline
+          \multirow{3}{*}{scan C-element} & SC\_INV     & 190.14                & \multirow{3}{*}{0.401}    \\ 
+                                          & CTRL        & 206.45                &                           \\ 
+                                          & C\_INV      & 129.62                &                           \\ \hline
+      \end{tabular}
+    \end{table}
+  \endgroup
+
+\section{動作検証}
+試作した実チップスキャンC素子の動作を保証し，提案するスキャンC素子の有用性を示すため，動作検証を行う．
+動作検証は，試作チップをFPGAボードと接続し，テストパターンを試作チップに印加した際の入出力信号をロジックアナライザで観測する．
+図\ref{fig:スキャンC素子の基本動作波形}に，試作した実チップスキャンC素子の動作波形を示す．
+入力波形(A,B)は組合せ回路からの入力信号の波形であり，本設計では外部からの入力としている．入力波形(SC[2:0])はスキャン制御機能に対する制御用入力であり，3bit8パターンの動作制御を行う．入力波形(SI)はスキャンパスからの入力であり，単体検証では外部から直接入力している．出力波形(Z)は，スキャンC素子の出力信号である．
+図\ref{fig:スキャンC素子の基本動作波形}では，サンプリング時間単位で遅延なく期待値通りに動作した．
+
+\setlength\intextsep{10pt}
+  \begin{figure}[htbp]
+    \begin{center}
+      \includegraphics[scale=0.20]{../fig/Wave_ScanC_function_b.pdf}
+      \caption{スキャンC素子単体の動作波形}
+      \label{fig:スキャンC素子の基本動作波形} 
+    \end{center}
+  \end{figure}
+\setlength\abovecaptionskip{0pt}
+\setlength\intextsep{0pt}
+\vspace{-2zh}
+\section{まとめ}
+本稿では，レイアウトレベルのスキャンC素子を提案した．
+また，提案したスキャンC素子からチップを試作し，動作検証を行った．
+回路シミュレーションによる評価，試作チップによる動作検証，いずれも期待値通りの動作を行うことが確認できた．
+今後の展望例として，作成したライブラリを非同期式回路を含む試作チップに導入することで，組合せ回路内の単一縮退故障を考慮した2部完全スキャン可検査性を実環境で担保することが挙げられる．
+
+\footnote[0]{本研究は日本学術振興会科学研究費（JSPS KAKENHI Grant Number JP21K11820基盤研究(C)「多入力多出力の非同期式順序素子を対象としたテスト容易化設計」）を受けて行われた．
+また，本研究は、東京大学ＶＤＥＣ活動を通して、日本シノプシス合同会社，日本ケイデンス・デザイン・システムズ社，メンター・グラフィックス・ジャパン株式会社の協力で行われたものである．}
+
+%\begin{small}
+\bibliographystyle{junsrt}
+\bibliography{../ref}
+%\end{small}
+
+\end{document}

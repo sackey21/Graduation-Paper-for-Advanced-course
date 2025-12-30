@@ -1,0 +1,19 @@
+# Fdb version 4
+["xdvipdfmx"] 0 "out/yokou.xdv" "out/yokou.pdf" "out/yokou" 0 -1
+  "out/yokou.xdv" 0 -1 0 "xelatex"
+  (generated)
+  "out/yokou.pdf"
+  (rewritten before read)
+["xelatex"] 1767064238.24403 "/Users/sugiyamasaki/Documents/soturon/yokou/yokou.tex" "out/yokou.xdv" "yokou" 1767064238.65808 2
+  "/Users/sugiyamasaki/Documents/soturon/yokou/yokou.tex" 1763357333.22746 10019 06be8956566dd545afc533b4eec01074 ""
+  "/usr/local/texlive/2024/texmf-dist/web2c/texmf.cnf" 1708706663 41649 5d6ae549fbbcb850a863f69aa41f3d10 ""
+  "/usr/local/texlive/2024/texmf-var/web2c/xetex/xelatex.fmt" 1736864091 10850168 53152cb03ec0e7dcd9def512aa4ed113 ""
+  "/usr/local/texlive/2024/texmf.cnf" 1710266656 577 e590dabc9e28c5b61546e15f63eebcdf ""
+  "adv_yokou.cls" 1763357343.19969 2017 928cdce8b27c15efb7f731aecd0420d1 ""
+  "out/yokou.aux" 1767064238.24327 32 3985256e7290058c681f74d7a3565a19 "xelatex"
+  "yokou.tex" 1763357333.22746 10019 06be8956566dd545afc533b4eec01074 ""
+  (generated)
+  "out/yokou.aux"
+  "out/yokou.log"
+  "out/yokou.xdv"
+  (rewritten before read)
