@@ -1,30 +1,223 @@
 \appendix
 
-\chapter{測定環境}
+\chapter{可検査性と中心性分析の評価実験における結果の詳細}\label{furoku:result_detail}
+本節では，\ref{section:experimental1}節で述べた可検査性と中心性指標の対応分析において行なった，故障シミュレーションの詳細な結果を示す．
 
-ここでは，測定環境の概要を述べる．
-図\ref{fig:測定環境}及び表\ref{tab:測定機器}に測定環境の様子を示す．
+\begin{table}[t]
+\caption{ATPGによる故障シミュレーション結果(gcd)}
+\label{table:gcd_result}
+\small
+\centering
+\begin{minipage}[t]{1\textwidth}
+\subcaption{可制御性を向上させた場合}
+\label{table:gcd_result_control}
+\begin{tabular}{|l||lllll|}
+\hline
+中心性指標                                                 & テスト網羅率                 & 故障検出率                & テスト系列数                   & CPU時間                        & CPU利用率                      \\
+\hline\hline
+固有ベクトル中心性                       & 99.78\%                        & 99.7\%                        & 142                        & 33.06                        & 94\%                       \\
+Katz中心性                         &  99.78\%  &  99.7\%   &  142 & 33.06                        & 94\%                        \\
+近接中心性                           &  99.85\%  &  99.85\%  &  114 &  25.72 &  92\% \\
+ 調和中心性    &  99.85\%  &  99.85\%  &  114 &  25.72 &  92\% \\
+ 媒介中心性    &  99.85\%  &  99.85\%  &  143 &  32.36 &  92\% \\
+ 負荷中心性    &  99.85\%  &  99.85\%  & 143                        &  32.36 &  92\% \\
+ PageRank &  99.85\%  &  99.85\%  & 143                        &  32.36 &  92\% \\
+ 設計変更前    &  99.74\% &  99.74\% & 129                        &  41.34 &  93\% \\
+設計変更前                           & 99.74\%                        & 99.74\%                        & 129                        & 41.34                        & 93\%      \\
+ \hline
+\end{tabular}
+\end{minipage}
+\begin{minipage}[t]{1\textwidth}
+\subcaption{可観測性を向上させた場合}
+\label{table:gcd_result_observable}
+\begin{tabular}{|l||lllll|}
+\hline
+中心性指標                                          & テスト網羅率                   & 故障検出率                  & テスト系列数                  & CPU時間                        & CPU利用率                      \\
+\hline\hline
+固有ベクトル中心性                       &  100.00\%        &  100\%    &  84  & 44.97                        & 95\%                        \\
+Katz中心性                         &  100.00\%        &  100\%    &  84  & 44.97                        & 95\%                        \\
+近接中心性                           &  99.93\%   &  99.93\%  &  113 &  61.16 &  96\% \\
+ 調和中心性    &  99.93\%   &  99.93\%  &  113 &  61.16 &  96\% \\
+ 媒介中心性    &  100.00\% &  100.00\% &  94  &  40.18 &  93\% \\
+ 負荷中心性    &  100.00\% &  100.00\% & 94                         &  40.18 &  93\% \\
+ PageRank &  100.00\% &  100.00\% & 94                         &  40.18 &  93\% \\
+ 設計変更前    &  99.74\%  &  99.74\%  & 129                        &  41.34 &  93\% \\
+設計変更前                           & 99.74\%                         & 99.74\%                         & 129                        & 41.34                        & 93\%                       \\
+\hline
+\end{tabular}
+\end{minipage}
+\end{table}
 
-  \begin{figure}[h] 
-    \begin{center} 
-      \includegraphics[scale=0.20]{fig/emv.pdf}
-      \caption{Measurement environment}
-      \label{fig:測定環境} 
-    \end{center}
-  \end{figure}
+\begin{table}[t]
+\caption{ATPGによる故障シミュレーション結果(jwf)}
+\label{table:gcd_result}
+\small
+\centering
+\begin{minipage}[t]{1\textwidth}
+\subcaption{可制御性を向上させた場合}
+\label{table:gcd_result_control}
+\begin{tabular}{|l||lllll|}
+\hline
+中心性指標                                                 & テスト網羅率                 & 故障検出率                & テスト系列数                   & CPU時間                        & CPU利用率                      \\
+\hline\hline
+固有ベクトル中心性 & 100.00\% & 99.95\% & 95     & 145.74  & 98\%   \\
+Katz中心性   & 100.00\% & 99.95\% & 95     & 145.74  & 98\%   \\
+近接中心性     & 100.00\% & 99.95\% & 85     & 139.05  & 98\%   \\
+調和中心性     & 100.00\% & 99.95\% & 85     & 139.05  & 98\%   \\
+媒介中心性     & 100.00\% & 99.95\% & 97     & 154.49  & 98\%   \\
+負荷中心性     & 100.00\% & 99.95\% & 97     & 154.49  & 98\%   \\
+PageRank  & 100.00\% & 99.95\% & 97     & 154.49  & 98\%   \\
+設計変更前     & 100.00\%    & 99.95\% & 84     & 128.17  & 98\%  \\
+ \hline
+\end{tabular}
+\end{minipage}
+\begin{minipage}[t]{1\textwidth}
+\subcaption{可観測性を向上させた場合}
+\label{table:gcd_result_observable}
+\begin{tabular}{|l||lllll|}
+\hline
+中心性指標                                          & テスト網羅率                   & 故障検出率                  & テスト系列数                  & CPU時間                        & CPU利用率                      \\
+\hline\hline
+固有ベクトル中心性 & 100.00\% & 99.95\% & 81 & 139.71 & 98\% \\
+Katz中心性   & 100.00\% & 99.95\% & 81 & 139.71 & 98\% \\
+近接中心性     & 100.00\% & 99.95\% & 91 & 137.12 & 98\% \\
+調和中心性     & 100.00\% & 99.95\% & 91 & 137.12 & 98\% \\
+媒介中心性     & 100.00\% & 99.95\% & 81 & 80.22  & 96\% \\
+負荷中心性     & 100.00\% & 99.95\% & 81 & 80.22  & 96\% \\
+PageRank  & 100.00\% & 99.95\% & 81 & 80.22  & 96\% \\
+設計変更前     & 100.00\%    & 99.95\% & 84 & 128.17 & 98\% \\
+\hline
+\end{tabular}
+\end{minipage}
+\end{table}
 
-  \begin{table}[h]
-    \begin{center}
-      \caption{Measurement machine}
-      \label{tab:測定機器} 
-      \begin{tabular}{c|c}
-        測定機器 & 型番 \\
-        \hline
-		FPGAボード & MU300-EMIV \\
-		DUTボード & MU300-ADP \\
-		オシロスコープ & RIGOL MSO5152-E \\
-      \end{tabular}
-    \end{center}
-  \end{table}
+\begin{table}[t]
+\caption{ATPGによる故障シミュレーション結果(lwf)}
+\label{table:gcd_result}
+\small
+\centering
+\begin{minipage}[t]{1\textwidth}
+\subcaption{可制御性を向上させた場合}
+\label{table:gcd_result_control}
+\begin{tabular}{|l||lllll|}
+\hline
+中心性指標                                                 & テスト網羅率                 & 故障検出率                & テスト系列数                   & CPU時間                        & CPU利用率                      \\
+\hline\hline
+固有ベクトル中心性 & 100\%    & 100\%   & 32 & 48.04 & 95\% \\
+Katz中心性   & 100\%    & 99.92\% & 36 & 40.37 & 94\% \\
+近接中心性     & 100\%    & 99.92\% & 31 & 47.98 & 95\% \\
+調和中心性     & 100\%    & 99.92\% & 31 & 47.98 & 95\% \\
+媒介中心性     & 100\%    & 99.92\% & 36 & 40.37 & 94\% \\
+負荷中心性     & 100\%    & 99.92\% & 36 & 40.37 & 94\% \\
+PageRank  & 100\%    & 99.92\% & 36 & 40.37 & 94\% \\
+設計変更前     & 100.00\% & 99.92\% & 25 & 48.24 & 96\% \\
+ \hline
+\end{tabular}
+\end{minipage}
+\begin{minipage}[t]{1\textwidth}
+\subcaption{可観測性を向上させた場合}
+\label{table:gcd_result_observable}
+\begin{tabular}{|l||lllll|}
+\hline
+中心性指標                                          & テスト網羅率                   & 故障検出率                  & テスト系列数                  & CPU時間                        & CPU利用率                      \\
+\hline\hline
+固有ベクトル中心性 & 100.00\%    & 99.92\% & 30 & 37.27 & 92\% \\
+Katz中心性   & 100.00\%    & 99.92\% & 40 & 48.18 & 95\% \\
+近接中心性     & 100.00\%    & 99.92\% & 36 & 44.95 & 95\% \\
+調和中心性     & 100.00\%    & 99.92\% & 36 & 44.95 & 95\% \\
+媒介中心性     & 100.00\%    & 99.92\% & 40 & 48.18 & 95\% \\
+負荷中心性     & 100.00\%    & 99.92\% & 40 & 48.18 & 95\% \\
+PageRank  & 100.00\%    & 99.92\% & 40 & 48.18 & 95\% \\
+設計変更前     & 100.00\% & 99.92\% & 25 & 48.24 & 96\% \\
+\hline
+\end{tabular}
+\end{minipage}
+\end{table}
 
-  
+
+\begin{table}[t]
+\caption{ATPGによる故障シミュレーション結果(tseng)}
+\label{table:gcd_result}
+\small
+\centering
+\begin{minipage}[t]{1\textwidth}
+\subcaption{可制御性を向上させた場合}
+\label{table:gcd_result_control}
+\begin{tabular}{|l||lllll|}
+\hline
+中心性指標                                                 & テスト網羅率                 & 故障検出率                & テスト系列数                   & CPU時間                        & CPU利用率                      \\
+\hline\hline
+固有ベクトル中心性 & 99.54\% & 99.4\%  & 81 & 247.55 & 99\% \\
+Katz中心性   & 100.00\%   & 100.00\%   & 90 & 83.04  & 97\% \\
+近接中心性     & 99.51\% & 98.99\% & 66 & 294.32 & 98\% \\
+調和中心性     & 99.51\% & 98.99\% & 66 & 294.32 & 98\% \\
+媒介中心性     & 99.94\% & 99.71\% & 86 & 208.05 & 99\% \\
+負荷中心性     & 99.94\% & 99.71\% & 86 & 208.05 & 99\% \\
+PageRank  & 100.00\%   & 99.86\% & 82 & 245.4  & 99\% \\
+設計変更前     & 99.83\% & 99.65\% & 79 & 231.06 & 99\%\\
+ \hline
+\end{tabular}
+\end{minipage}
+\begin{minipage}[t]{1\textwidth}
+\subcaption{可観測性を向上させた場合}
+\label{table:gcd_result_observable}
+\begin{tabular}{|l||lllll|}
+\hline
+中心性指標                                          & テスト網羅率                   & 故障検出率                  & テスト系列数                  & CPU時間                        & CPU利用率                      \\
+\hline\hline
+固有ベクトル中心性 & 99.65\% & 99.57\% & 49 & 245    & 99\% \\
+Katz中心性   & 98.85\% & 98.53\% & 60 & 335.19 & 99\% \\
+近接中心性     & 99.91\% & 99.43\% & 83 & 177.79 & 92\% \\
+調和中心性     & 99.91\% & 99.43\% & 83 & 177.79 & 92\% \\
+媒介中心性     & 99.83\% & 99.65\% & 79 & 231.06 & 99\% \\
+負荷中心性     & 99.83\% & 99.65\% & 79 & 231.06 & 99\% \\
+PageRank  & 99.63\% & 99.43\% & 78 & 188.93 & 99\% \\
+設計変更前     & 99.83\% & 99.65\% & 79 & 231.06 & 99\%\\
+\hline
+\end{tabular}
+\end{minipage}
+\end{table}
+
+
+\begin{table}[t]
+\caption{ATPGによる故障シミュレーション結果(paulin)}
+\label{table:gcd_result}
+\small
+\centering
+\begin{minipage}[t]{1\textwidth}
+\subcaption{可制御性を向上させた場合}
+\label{table:gcd_result_control}
+\begin{tabular}{|l||lllll|}
+\hline
+中心性指標                                                 & テスト網羅率                 & 故障検出率                & テスト系列数                   & CPU時間                        & CPU利用率                      \\
+\hline\hline
+固有ベクトル中心性 & 99.88\% & 99.88\% & 151 & 2848.48 & 99\% \\
+Katz中心性   & 99.89\% & 99.87\% & 170 & 4648.46 & 99\% \\
+近接中心性     & 99.92\% & 99.92\% & 168 & 2789.46 & 99\% \\
+調和中心性     & 99.79\% & 99.77\% & 106 & 5264.28 & 99\% \\
+媒介中心性     & 99.89\% & 99.87\% & 170 & 4648.46 & 99\% \\
+負荷中心性     & 99.89\% & 99.87\% & 170 & 4648.46 & 99\% \\
+PageRank  & 99.78\% & 99.76\% & 187 & 4638.76 & 99\% \\
+設計変更前     & 99.9\% & 99.87\% & 127 & 3121.26 & 99\%\\
+ \hline
+\end{tabular}
+\end{minipage}
+\begin{minipage}[t]{1\textwidth}
+\subcaption{可観測性を向上させた場合}
+\label{table:gcd_result_observable}
+\begin{tabular}{|l||lllll|}
+\hline
+中心性指標                                          & テスト網羅率                   & 故障検出率                  & テスト系列数                  & CPU時間                        & CPU利用率                      \\
+\hline\hline
+固有ベクトル中心性 & 99.73\% & 99.72\% & 81  & 2846.99 & 99\% \\
+Katz中心性   & 99.20\%  & 99.08\% & 96  & 5182.15 & 99\% \\
+近接中心性     & 99.86\% & 99.85\% & 141 & 3802.58 & 99\% \\
+調和中心性     & 99.94\% & 99.94\% & 139 & 1314.95 & 99\% \\
+媒介中心性     & 99.20\%  & 99.08\% & 96  & 5182.15 & 99\% \\
+負荷中心性     & 99.20\%  & 99.08\% & 96  & 5182.15 & 99\% \\
+PageRank  & 99.89\% & 99.86\% & 137 & 2190.9  & 99\% \\
+設計変更前     & 99.9\% & 99.87\% & 127 & 3121.26 & 99\% \\
+\hline
+\end{tabular}
+\end{minipage}
+\end{table}

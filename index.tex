@@ -8,10 +8,15 @@
 %\usepackage{amsthm}
 %\usepackage[nosumlimits]{amsmath}
 %\usepackage{mathrsfs}
-%\usepackage{amssymb}
+\usepackage{amssymb}
 \usepackage[dvipdfmx]{graphicx}
 \usepackage{setspace}
 %\usepackage{listings,jlisting}
+
+\usepackage{pxrubrica}
+
+\usepackage{csquotes}
+\usepackage[table,xcdraw]{xcolor}
 
 %↓異体字の表示に使用()
 \usepackage{ajmacros}
@@ -32,7 +37,7 @@
 \usepackage{siunitx}
 \usepackage{cite}
 
-
+\usepackage{afterpage}
 
 %\usepackage{caption}
 %\captionsetup[figure]{font=Large,labelfont=Large}
@@ -81,14 +86,14 @@
 
 %% YearTitle/Name Declaration
 \date{XX}
-\title{RTLデータパスの中心性指標に基づく \\ n次反復型BISTに関する研究}
+\title{中心性指標に基づくRTLデータパスの \\ n次反復型BISTに関する研究}
 \etitle{N-Iterative BIST for RTL Datapaths\\ Based on Centrality Measures}
 \author{杉山 咲}
 \eauthor{Sugiyama Saki}
 \teacher{山口 賢一, 岩田 大志}
 \abstract{\input{body/abstract}}
 \keywords {
-Register transfer level, Centrality measures, Testability improvement and Built-in self-test
+Synchronous Circuit, Register Transfer Level, Centrality Measures, Testability Improvement and Built-In Self-Test
 }
 
 %% Title and abstract pages
@@ -108,7 +113,7 @@ Register transfer level, Centrality measures, Testability improvement and Built-
 \include{body/content}
 \include{body/acknowledgments}
 \include{body/bibliography}
-%\include{body/furoku}
+\include{body/furoku}
 
 
 %% bibliography (using bibtex)

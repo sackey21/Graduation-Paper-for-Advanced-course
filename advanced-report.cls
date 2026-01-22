@@ -147,7 +147,7 @@
   \vskip 2pt
   {\normalsize Department of Systems Innovation \\ Advanced Information System Course} %
   \vskip 32pt
-  {\huge 令和4年度 専攻科特別研究論文} %
+  {\huge 令和7年度 専攻科特別研究論文} %
   \vskip 36pt
   \parbox{.95\hsize}{ \centering \huge
     \vbox to3zw{\hsize\hsize \vfil \@title}

@@ -33,9 +33,14 @@
 \setlength{\topskip}{0mm}
 
 \renewcommand{\section}{\@startsection{section}{1}{\z@}%
-	{0.1\Cvs \@plus.05\Cdp \@minus.05\Cdp}%
-	{0.01\Cvs \@plus.05\Cdp}%
+	{0.1\Cvs \@plus.0\Cdp \@minus.0\Cdp}%
+	{0.0\Cvs \@plus.0\Cdp}%
 	{\reset@font\large\bfseries}
+}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+	{0\Cvs \@plus.0\Cdp \@minus.0\Cdp}%
+	{0.0\Cvs \@plus.0\Cdp}%
+	{\reset@font\bfseries}
 }
 
 %\newcommand{\jtitle}[1]{{\title{\Underline{#1}}}}
@@ -65,9 +70,9 @@
   \vskip 1.0em%
   \setcounter{footnote}{1}%
   \begin{minipage}{156mm} % 210 - (27 * 2) = 156
-    {\itshape \bfseries Abstract: }  %
+    {\itshape \bfseries Abstract:}  %
     {\rmfamily \input{../body/abstract.tex}} \par %
-    {\itshape \bfseries Key Word: } \@keywords %
+    {\itshape \bfseries Key Word:} \@keywords %
   \end{minipage}
 \end{center}%
 \par\vskip 1.0em

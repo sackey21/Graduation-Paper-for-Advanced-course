@@ -65,9 +65,9 @@
   \vskip 1.0em%
   \setcounter{footnote}{1}%
   \begin{minipage}{156mm} % 210 - (27 * 2) = 156
-    {\itshape \bfseries Abstract: }  %
+    {\itshape \bfseries Abstract:}  %
     {\rmfamily \input{../body/abstract}} \par %
-    {\itshape \bfseries Key Word: } \@keywords %
+    {\itshape \bfseries Key Word:} \@keywords %
   \end{minipage}
 \end{center}%
 \par\vskip 1.0em

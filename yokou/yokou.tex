@@ -1,12 +1,13 @@
 \documentclass{adv_yokou}
 \usepackage{ajmacros}
-\jtitle{自己テスト可能なスキャンC素子のレイアウトレベル設計}
-\etitle{An Implementation of Self-Testable Layout-Level Scan C-element}
-\jauthor{山\UTF{FA11} 心}
-\eauthor{Kokoro Yamasaki, Ken'ichi Yamaguchi, and Hiroshi Iwata}
+\jtitle{中心性指標に基づくRTLデータパスのn次反復型BISTに関する研究}
+\etitle{N-Iterative BIST for RTL Datapaths Based on Centrality Measures}
+\jauthor{杉山 咲}
+\eauthor{Sugiyama Saki, Ken'ichi Yamaguchi, and Hiroshi Iwata}
 \jboss{山口 賢一, 岩田 大志}
-\keywords {ansynchronous circuit, scan C-element, layout-level design}
+\keywords{Synchronous Circuit, Register Transfer Level, Centrality Measures, Testability Improvement and Built-In Self-Test}
 \usepackage[dvipdfmx]{graphicx}
+\usepackage[dvipdfmx,table]{xcolor}
 \usepackage{multirow}
 %\usepackage{amsmath}
 \usepackage[subrefformat=parens]{subcaption}
@@ -16,113 +17,95 @@
 \newcommand{\tblcaption}[1]{\def\@captype{table}\caption{#1}}
 \captionsetup{compatibility=false}
 
-\renewcommand{\baselinestretch}{0.99}
-
+\renewcommand{\baselinestretch}{0.9}
+\renewcommand{\arraystretch}{0.8}
 \begin{document}
 \maketitle
 
 \section{はじめに}
-VLSI の製造テストは，出荷前に不良品を特定するプロセスであるため，チップの信頼性を向上させる最も重要な工程である．
-回路に故障があった場合，外部に誤った値が出力され，期待通りの動作を阻害する可能性がある．
-同期式回路において，フルスキャン設計は順序素子(D-FF)を含む回路のテスト容易化設計法としてデファクトスタンダードとなっている．
-フルスキャン設計では，回路内の順序要素を対応するスキャン要素に置き換え，各スキャン要素をスキャンパスと呼ばれる1本または複数の信号線で接続する．
-一方，非同期式回路において，デファクトスタンダードとなっているテスト手法が存在しておらず，非同期式回路の普及にはテスト手法の開発が急務である．
+VLSIの複雑化，大規模化に伴い，出荷テストの困難化が問題となっている．この問題を解決するために，回路機能を損なわずにテスト容易性を向上させるテスト容易化設計手法が多数提案されている\cite{Abramovici1994-pg}．
 
-非同期式回路設計の高品質なテストを実現するため，非同期式回路に向けたスキャン設計手法が提案されている\cite{ishizaka2019}．
-しかし，提案されているスキャンC素子はトランジスタレベルまでの提案であり，レイアウト設計は提案されておらず，実チップのスキャンC素子に対する解析を行っている研究はない．
-現状LSI設計者が非同期式回路のフルスキャン設計を行う際，スキャンC素子をライブラリとして用いることができない．
-そのため，LSI設計者が非同期式回路のスキャン設計を採用するためには，フルカスタム設計された回路であるスキャンC素子のレイアウト設計が必要である．
-本稿ではレイアウトレベルのスキャンC素子を提案し，同プロセスモデルを用いたフルスキャン設計に対して即座に導入可能なライブラリデータを作成する．
-また，レイアウトレベル回路からLSIチップを製造し実環境で動作を検証することで，提案するスキャンC素子の実用性を示す．
+レジスタ転送レベル回路のデータパスに対するテスト容易化設計手法として，井筒らは階層テスト生成法\cite{55189,1571135652353966976}をベースとした組込み自己テスト手法を提案している\cite{https://doi.org/10.1002/ecjb.10122}，
+この手法の利点として，実動作テストが可能であることから対応可能な故障が多く，テスト実行時間が短い．また，RTLデータパスに対する設計変更手法であることから，論理合成後の急激なハードウェアオーバーヘッド増加を抑制できる．
+しかし，この手法の欠点として，RTLデータパス内の前モジュールが制御・観測経路を確保できるように設計変更を行うため，RTLデータパス全体に対する設計変更が非常に大きいという欠点がある．また，設計変更や経路の確保のアルゴリズムによって設計者や実装に依存して結果が大きく変動することも改善すべき点である．
 
-\section{レイアウトレベルスキャンC素子の提案}
-本稿で提案するレイアウトレベルのスキャンC素子は，C素子とスキャン制御論理をそれぞれ試用としてRohm社から提供された0.18\textmu$m$プロセスモデルを用いて設計を行う．
-%設計手順は以下に示す．
-レイアウトレベルのスキャンC素子を提案するにあたり，設計手順は，試用モデルを用いたトランジスタレベルのスキャンC素子の過度解析，レイアウトレベル回路の配置配線，レイアウト検証の順で行う．
-%\begin{itemize}
-%  \item[手順１]試用モデルを用いたトランジスタレベルの設計
-%  \item[手順２]設計したトランジスタレベル回路の過度解析
-%  \item[手順３]レイアウトレベル回路の配置配線
-%  \item[手順４]設計したレイアウトレベル回路のレイアウト検証
-%\end{itemize}
+そこで本稿では反復的に設計変更を行い，任意の回数でDFTを完了するn次反復型BISTを実現するための設計変更手法を提案する．これにより，設計制約に応じたハードウェアオーバーヘッドと故障検出率のトレードオフが柔軟に選択できる．
 
-C素子は非同期式順序回路で最もよく使われる順序素子の1つである\cite{A.J.Martin}．
-C素子は2つ入力端子から信号を得て，内部状態を更新し，2入力と内部状態の3つの値から多数決の結果を出力する．
-C素子は，C素子の状態を保持する機構であるループ部と，C素子への入力が等価になった場合にC素子の状態を更新するセット・リセット部から成り立つ．
-試用モデルに合わせ調整を行い設計したC素子のレイアウトを図\ref{fig:C素子レイアウト}に示す．
+また，設計変更の基準として中心性指標を使用する．ただし，現段階において中心性分析と可検査性の関係は明確に明らかになっていない．そこで本稿では中心性指標と可検査性の関係についての仮説を述べ，複数のRTLデータパスに対して分析を行い，その関係性について検証を行う．これにより回路要素やテストの困難さ・テストコストと，中心性指標における性質との間の関連性について明らかにすることができる．
 
-スキャンC素子は，フルスキャン設計を満たしうるスキャン素子の動作を実現するため，非同期式順序素子であるC素子にスキャン制御論理を付与したものである．
-文献\cite{ishizaka2019}で提案されているスキャン制御論理では，3bitの制御入力に従い，通常動作とスキャン動作を切り替える．
-通常動作は，組合せ回路から順序回路への入力をそのまま順序素子に促す機能である．
-スキャン機能は，形成されているスキャンパスの値を取り込み，取り込んだ値を順序素子に促す機能である．
-図\ref{fig:スキャン制御部レイアウト}にスキャン制御論理のレイアウトレベル設計を示す．
+\section{中心性と可検査性の対応分析}
+現状において，中心性指標とか検査性の対応については明らかになっていない．そこで本節では中心性指標と可検査性の関係についての仮説を述べ，複数のRTLデータパスに対して分析を行い，その関係性について検証を行う．
+\subsection{仮説}
+検証で用いた中心性指標について，可検査性への影響について以下に仮説を述べる．
+\begin{itemize}
+    \item 固有ベクトル中心性/ Katz中心性: 前段階のモジュールの制御が困難な場合，その後段階のモジュールの制御も困難になる．
+    \item 近接中心性/調和中心性: これらの中心性が高いノードは位置的に中央に存在するため，中心性が高い程外部入出力からの段数が多くなる．
+    \item 媒介中心性/負荷中心性: 中心性が高いノードはデータの流通量が多い．そのため，テスト容易化設計による効果が大きい．
+    \item PageRank: 中心性が高い程制御・観測経路が希少であり，観測経路・制御経路の確保が困難になる．
+\end{itemize}
 
-\setlength\textfloatsep{0pt}
- \begin{figure}[tb] 
-    \begin{center} 
-      \includegraphics[scale=0.20]{../fig/C_FORTIP.pdf}
-      \caption{C素子レイアウト}
-      \label{fig:C素子レイアウト} 
-    \end{center}
-  \end{figure}
-  \setlength\floatsep{0pt}
-  \begin{figure}[tb] 
-    \begin{center} 
-      \includegraphics[scale=0.20]{../fig/ScanC_FORTIP.pdf}
-      \caption{スキャン制御部レイアウト}
-      \label{fig:スキャン制御部レイアウト} 
-    \end{center}
-  \end{figure}
-\setlength\textfloatsep{0pt}
-  
-また，表\ref{tab:スキャンC素子の面積}に，提案するレイアウトレベルのスキャンC素子における各フロアの面積と過度解析シミュレーションから得られた速度を示す．
-C素子の面積は合計128.78\textmu$m^{2}$，スキャン制御論理の面積は合計650.24\textmu$m^{2}$となり，その合計面積は779.02\textmu$m^{2}$となった．
-過度解析シミュレーションを用いた速度評価は，スキャンC素子の通常動作を行う場合の最大遅延速度を用いている．
-\setlength\textfloatsep{0pt}
-\vspace{-1zh}
-  \begingroup
-    \renewcommand{\arraystretch}{1}
-    \begin{table}[htbp] 
-      \centering
-      \caption{スキャンC素子の面積・遅延速度}
-      \label{tab:スキャンC素子の面積}
-      \begin{tabular}{|c|c|r|r|}\hline
-          element                         & floar       & area(\textmu$m^{2}$)  & delay(ns)      \\ \hline\hline
-          \multirow{2}{*}{C-element}      & Loop        & 54.56                 & \multirow{2}{*}{0.138}    \\ 
-                                          & Set\&Reset  & 66.82                 &                           \\ \hline
-          \multirow{3}{*}{scan C-element} & SC\_INV     & 190.14                & \multirow{3}{*}{0.401}    \\ 
-                                          & CTRL        & 206.45                &                           \\ 
-                                          & C\_INV      & 129.62                &                           \\ \hline
-      \end{tabular}
-    \end{table}
-  \endgroup
 
-\section{動作検証}
-試作した実チップスキャンC素子の動作を保証し，提案するスキャンC素子の有用性を示すため，動作検証を行う．
-動作検証は，試作チップをFPGAボードと接続し，テストパターンを試作チップに印加した際の入出力信号をロジックアナライザで観測する．
-図\ref{fig:スキャンC素子の基本動作波形}に，試作した実チップスキャンC素子の動作波形を示す．
-入力波形(A,B)は組合せ回路からの入力信号の波形であり，本設計では外部からの入力としている．入力波形(SC[2:0])はスキャン制御機能に対する制御用入力であり，3bit8パターンの動作制御を行う．入力波形(SI)はスキャンパスからの入力であり，単体検証では外部から直接入力している．出力波形(Z)は，スキャンC素子の出力信号である．
-図\ref{fig:スキャンC素子の基本動作波形}では，サンプリング時間単位で遅延なく期待値通りに動作した．
+\subsection{検証}
+ATPG(automatic test pattern generator)を用いて，各中心性指標に基づき可制御性・可観測性を向上するように設計変更を行ったそれぞれの場合について，テスト効率や故障検出率を評価した．
 
-\setlength\intextsep{10pt}
-  \begin{figure}[htbp]
-    \begin{center}
-      \includegraphics[scale=0.20]{../fig/Wave_ScanC_function_b.pdf}
-      \caption{スキャンC素子単体の動作波形}
-      \label{fig:スキャンC素子の基本動作波形} 
-    \end{center}
-  \end{figure}
-\setlength\abovecaptionskip{0pt}
-\setlength\intextsep{0pt}
-\vspace{-2zh}
-\section{まとめ}
-本稿では，レイアウトレベルのスキャンC素子を提案した．
-また，提案したスキャンC素子からチップを試作し，動作検証を行った．
-回路シミュレーションによる評価，試作チップによる動作検証，いずれも期待値通りの動作を行うことが確認できた．
-今後の展望例として，作成したライブラリを非同期式回路を含む試作チップに導入することで，組合せ回路内の単一縮退故障を考慮した2部完全スキャン可検査性を実環境で担保することが挙げられる．
+表\ref{table:test_pattern_count_comparison}に，設計変更前後でのテストパターン数の比較を示す．表\ref{table:test_pattern_count_comparison_control}は可制御性を向上させた場合，表\ref{table:test_pattern_count_comparison_observable}は可観測性を向上させた場合である．
 
-\footnote[0]{本研究は日本学術振興会科学研究費（JSPS KAKENHI Grant Number JP21K11820基盤研究(C)「多入力多出力の非同期式順序素子を対象としたテスト容易化設計」）を受けて行われた．
-また，本研究は、東京大学ＶＤＥＣ活動を通して、日本シノプシス合同会社，日本ケイデンス・デザイン・システムズ社，メンター・グラフィックス・ジャパン株式会社の協力で行われたものである．}
+\begin{table}[htpb]
+\small
+\caption{テスト系列比較}
+\label{table:test_pattern_count_comparison}
+\begin{minipage}{\columnwidth}
+\subcaption{可制御性を向上させた場合}
+\label{table:test_pattern_count_comparison_control}
+\centering
+\begin{tabular}{|l||c|c|c|c|c|}
+\hline
+中心性指標                           &  gcd &  jwf &  lwf & tseng                     & paulin                     \\
+\hline\hline
+固有ベクトル                       &  142 &  95  &  32  & 81                        & 151                        \\
+Katz                         &  142 &  95  &  36  &  90 &  170 \\
+ 近接    & {\color[HTML]{FF0000} 114} &  85  &  31  & {\color[HTML]{FF0000} 66} & 168 \\
+ 調和    & {\color[HTML]{FF0000} 114} &  85  &  31  & {\color[HTML]{FF0000} 66} & {\color[HTML]{FF0000} 106} \\
+ 媒介    &  143 &  97  & 36                         &  86 &  170 \\
+ 負荷   &  143 &  97  & 36                         &  86 &  170 \\
+ PageRank &  143 &  97  & 36                         &  82 &  187 \\
+設計変更前                           & 129                        & {\color[HTML]{FF0000} 84}  & {\color[HTML]{FF0000} 25}  & 79                        & 127                    \\   
+\hline
+\end{tabular}
+\end{minipage}
+\begin{minipage}{\columnwidth}
+\subcaption{可観測性を向上させた場合}
+\label{table:test_pattern_count_comparison_observable}
+\centering
+\begin{tabular}{|l||c|c|c|c|c|}
+\hline
+中心性指標                           &  gcd &  jwf &  lwf & tseng                     & paulin                     \\
+\hline\hline
+固有ベクトル                      & { \color[HTML]{FF0000}84}  & {\color[HTML]{FF0000} 81}  &  30  & {\color[HTML]{FF0000} 49} & {\color[HTML]{FF0000} 81}  \\
+Katz                        & {\color[HTML]{FF0000} 84}  & {\color[HTML]{FF0000} 81}  & { 40}  & { 60} & { 96}  \\
+ 近接    & 113 &  91  &  36  &  83 &  141 \\
+ 調和    &  113 &  91  &  36  &  83 &  139 \\
+ 媒介    &  94  & {\color[HTML]{FF0000} 81}  & 40                         &  79 &  96  \\
+ 負荷    &  94  & {\color[HTML]{FF0000} 81}  & 40                         &  79 &  96  \\
+ PageRank &  94  & {\color[HTML]{FF0000} 81}  & 40                         &  78 &  137 \\
+設計変更前                           & 129                        &  84  & {\color[HTML]{FF0000} 25}  & 79                        & 127                      \\ 
+\hline 
+\end{tabular}
+\end{minipage}
+\end{table}
+\section{設計変更手法の提案}
+
+
+\subsection{評価実験}
+結果を図\ref{fig:overhead_vs_fault_coverage}に示す．
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\columnwidth]{./fig/gcd_eigenvector.pdf}
+    \caption{ハードウェアオーバーヘッドと故障検出率の関係}
+    \label{fig:overhead_vs_fault_coverage}
+\end{figure}
+
+\footnote[0]{本研究は、東京大学ＶＤＥＣ活動を通して、日本シノプシス合同会社の協力で行われたものである．}
 
 %\begin{small}
 \bibliographystyle{junsrt}
